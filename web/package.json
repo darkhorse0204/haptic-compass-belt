@@ -1,0 +1,18 @@
+{
+  "name": "haptic-belt-dashboard",
+  "version": "1.0.0",
+  "description": "Digital Twin Dashboard for Haptic Compass Belt",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "chart.js": "^4.4.7",
+    "firebase": "^11.4.0"
+  },
+  "devDependencies": {
+    "vite": "^6.4.2"
+  }
+}

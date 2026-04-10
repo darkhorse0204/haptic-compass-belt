@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Digital Twin Dashboard for Haptic Compass Belt — Real-time monitoring, simulation, and control for dementia patient wearable navigation system">
+  <title>Haptic Belt — Digital Twin Dashboard</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- OLA Maps SDK -->
+  <script src="https://www.unpkg.com/olamaps-web-sdk@latest/dist/olamaps-web-sdk.umd.js"></script>
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- ─── Top Bar ─── -->
+  <header id="topbar">
+    <div class="topbar-left">
+      <div class="logo">
+        <span class="logo-icon">⌚</span>
+        <h1>Haptic Compass Belt</h1>
+        <span class="badge">Digital Twin</span>
+      </div>
+    </div>
+    <div class="topbar-center">
+      <div class="status-pills">
+        <span class="pill pill-green" id="pill-sim">● Simulation</span>
+        <span class="pill pill-blue" id="pill-firebase">● Firebase</span>
+        <span class="pill pill-yellow" id="pill-device">○ Device</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="sim-controls">
+        <button class="btn-primary" id="btn-start-sim">▶ Start</button>
+        <button class="btn-secondary" id="btn-stop-sim" disabled>■ Stop</button>
+        <span class="tick-counter" id="tick-counter">Tick: 0</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ─── Main Layout ─── -->
+  <main id="dashboard">
+    <!-- Circuit Schematic (col 1, row 1) -->
+    <section class="panel panel-circuit" id="panel-circuit">
+      <div class="panel-header">
+        <h2>🔌 Circuit Schematic</h2>
+        <div class="panel-actions">
+          <button class="btn-icon" id="btn-zoom-in" title="Zoom In">+</button>
+          <button class="btn-icon" id="btn-zoom-out" title="Zoom Out">−</button>
+          <button class="btn-icon" id="btn-zoom-fit" title="Fit">⊞</button>
+        </div>
+      </div>
+      <div class="panel-body circuit-canvas" id="circuit-canvas"></div>
+    </section>
+
+    <!-- Live Telemetry Charts (col 1, row 2) -->
+    <section class="panel panel-charts" id="panel-charts">
+      <div class="panel-header">
+        <h2>📈 Live Telemetry</h2>
+      </div>
+      <div class="panel-body" id="charts-container"></div>
+    </section>
+
+    <!-- Patient Tracker Map (col 2, row 1) -->
+    <section class="panel panel-map" id="panel-map">
+      <div class="panel-header">
+        <h2>🗺️ Patient Tracker <span id="map-mode-indicator" style="color:var(--accent-yellow); font-size:14px; float:right;">Mode: IDLE</span></h2>
+      </div>
+      <div class="panel-body" id="map-container" style="position:relative;">
+        <div id="dashboard-reached-home" style="display:none; position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:1000; align-items:center; justify-content:center;">
+           <span style="color:#00ff88; font-size:32px; font-weight:bold; text-shadow: 2px 2px 4px #000;">📍 REACHED HOME!</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Control Panel (col 2, row 2) -->
+    <section class="panel panel-control" id="panel-control">
+      <div class="panel-header">
+        <h2>🎮 Control Panel</h2>
+      </div>
+      <div class="panel-body" id="control-container"></div>
+    </section>
+
+    <!-- Sensor Control (col 3, rows 1-2) -->
+    <section class="panel panel-sensors" id="panel-sensors">
+      <div class="panel-header">
+        <h2>🎛️ Sensor Control</h2>
+      </div>
+      <div class="panel-body" id="sensor-panel-container"></div>
+    </section>
+  </main>
+
+  <!-- Firebase Status Badge -->
+  <div class="firebase-status" id="firebase-status">Firebase: –</div>
+
+  <!-- ─── Footer ─── -->
+  <footer id="footer">
+    <span>Haptic Compass Belt — Digital Twin v2.0</span>
+    <span id="footer-time"></span>
+    <span>SJT, VIT Vellore | 12.9692°N, 79.1559°E</span>
+  </footer>
+
+  <!-- Entry Point -->
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

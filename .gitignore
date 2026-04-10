@@ -1,0 +1,23 @@
+# Node modules
+web/node_modules/
+node_modules/
+
+# Android build files
+android/HapticBeltApp/.gradle/
+android/HapticBeltApp/build/
+android/HapticBeltApp/app/build/
+android/HapticBeltApp/local.properties
+android/HapticBeltApp/.idea/
+*.iml
+
+# Firebase config (sensitive)
+android/HapticBeltApp/app/google-services.json
+google-services.json
+google-services (2).json
+
+# Arduino build cache
+firmware/build/
+
+# Mac/Windows system files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Haptic Belt</string>
+    <string name="dashboard">Dashboard</string>
+    <string name="map">Patient Map</string>
+    <string name="health">Health Monitor</string>
+    <string name="alerts">Alert History</string>
+    <string name="control">Control Panel</string>
+    <string name="safe_location">SJT, VIT Vellore</string>
+    <string name="device_id">haptic_belt_001</string>
+    <string name="ola_api_key">2p4LQjoRnpfdYxLJhqSk5GzXQTLDhaAn9sVjYzAZ</string>
+</resources>

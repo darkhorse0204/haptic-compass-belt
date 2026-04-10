@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg_primary">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp"
+        android:background="@color/bg_secondary">
+        <TextView android:id="@+id/btnBack" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="← " android:textColor="@color/accent_green" android:textSize="18sp" android:clickable="true" android:focusable="true" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:text="🗺️ Patient Map" android:textColor="@color/text_primary" android:textSize="16sp" android:textStyle="bold" />
+        <TextView android:id="@+id/tvCurrentModeMap" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Mode: IDLE" android:textColor="@color/accent_yellow" android:textSize="14sp" android:textStyle="bold" android:layout_marginEnd="8dp" />
+        <TextView android:id="@+id/tvDistance" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="0m" android:textColor="@color/accent_green" android:textSize="14sp" android:textStyle="bold" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- Real Map via OpenStreetMap -->
+        <org.osmdroid.views.MapView
+            android:id="@+id/mapView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#121212" />
+
+        <!-- Reached Home Overlay -->
+        <LinearLayout
+            android:id="@+id/overlayReachedHome"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#99000000"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="📍 REACHED HOME!"
+                android:textColor="@color/accent_green"
+                android:textSize="32sp"
+                android:textStyle="bold"
+                android:shadowColor="#000"
+                android:shadowDx="2"
+                android:shadowDy="2"
+                android:shadowRadius="4" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- Bottom info bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="12dp"
+        android:background="@color/bg_secondary">
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Position" android:textColor="@color/text_secondary" android:textSize="10sp" />
+            <TextView android:id="@+id/tvPosition" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="12.9692, 79.1559" android:textColor="@color/text_primary" android:textSize="12sp" android:fontFamily="monospace" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:orientation="vertical" android:gravity="center">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Bearing" android:textColor="@color/text_secondary" android:textSize="10sp" />
+            <TextView android:id="@+id/tvBearing" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="— °" android:textColor="@color/accent_yellow" android:textSize="12sp" android:fontFamily="monospace" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:orientation="vertical" android:gravity="end">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Home" android:textColor="@color/text_secondary" android:textSize="10sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="SJT VIT" android:textColor="@color/accent_green" android:textSize="12sp" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
