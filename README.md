@@ -1,4 +1,5 @@
 # 🧭 Haptic Compass Belt — Digital Twin System
+By Ansh Jerath, Arnav Mishra & Dhruv Asodaria
 
 > **Production-grade digital twin ecosystem for a wearable dementia-care navigation belt.**  
 > Fuses a real-time ESP32 edge device, an Orchestrator Web Dashboard, and an Android Caregiver application, fully synchronized over Firebase RTDB.
